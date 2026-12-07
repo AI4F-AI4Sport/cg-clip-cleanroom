@@ -1,0 +1,2 @@
+# Sensitivity run: the original TF-CLIP-style detached TFE input.
+model: {tfe: {detach_input: true}}

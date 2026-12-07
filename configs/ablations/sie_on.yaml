@@ -1,0 +1,2 @@
+# Only meaningful on MARS/iLIDS; the trainer rejects sie on SportsV/DanceV.
+model: {sie: true}

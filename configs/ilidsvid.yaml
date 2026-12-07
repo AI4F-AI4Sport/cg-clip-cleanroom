@@ -1,0 +1,7 @@
+run: {output_root: $CGCLIP_RUNS}
+data: {name: ilidsvid, index_path: "$CGCLIP_DATA/iLIDS-VID/cgclip_index_split{split_id}.json", split_id: 0}
+model: {sie: true, tfe: {num_queries: 15}}
+memory: {text_memory: caption_idtext, text_memory_dir: "$CGCLIP_DATA/iLIDS-VID/text_memory/split{split_id}", cache_dir: $CGCLIP_DATA/iLIDS-VID/memory_cache}
+optim: {weight_decay: 1.0e-4, weight_decay_bias: 1.0e-4, milestones: [30, 50]}
+train: {epochs: 60, iters_per_epoch: 150}   # fixed a priori (TF-CLIP-equivalent samples/epoch), never selected on test
+eval: {gallery_includes_query: false}

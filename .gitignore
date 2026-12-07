@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+runs/
+*.egg-info/
+.pytest_cache/
+.DS_Store
+.ruff_cache/
+# local caption-study outputs (published in mars-captions-haiku-5-5) and the MARS frames the judges saw
+results/caption_study/

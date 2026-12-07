@@ -1,0 +1,2 @@
+memory: {logits: tfclip_dot, update: none}
+loss: {v2m_label_smooth: 0.1}

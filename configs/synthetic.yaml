@@ -1,0 +1,14 @@
+# CPU tests and smoke; index_path / text_memory_dir come from --set in tests (tests/conftest.py::tiny_cfg).
+# Geometry: 32x16 input, patch 8 -> grid 4x2 -> N = 9 tokens.
+run: {output_root: /tmp/cgclip_test_runs, device: cpu}
+data: {name: synthetic, index_path: REQUIRED_BY_TEST, seq_len: 2, height: 32, width: 16, num_instances: 2, num_workers: 0}
+model:
+  sie: true
+  clip: {random_init: true, weights_path: null, weights_sha256: null, vision_width: 32, vision_layers: 2,
+         vision_heads: 2, patch_size: 8, stride_size: 8, embed_dim: 16, text_width: 16, text_layers: 1, text_heads: 2}
+  tfe: {num_queries: 3, num_heads: 2}
+  cmr: {num_heads: 2}
+memory: {text_memory: caption_idtext, text_memory_dir: REQUIRED_BY_TEST, init_sampling: dense}
+optim: {weight_decay: 1.0e-4, weight_decay_bias: 1.0e-4, milestones: [1], warmup_epochs: 1}
+train: {epochs: 2, batch_size: 4, iters_per_epoch: 2, amp_dtype: fp32, log_period: 1}
+eval: {period: 1, batch_clips: 4, gallery_includes_query: false, max_rank: 5}

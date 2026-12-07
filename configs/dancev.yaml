@@ -1,0 +1,7 @@
+run: {output_root: $CGCLIP_RUNS}
+data: {name: dancev, index_path: $CGCLIP_DATA/DanceVReID-auto/cgclip_index.json}
+model: {sie: false, tfe: {num_queries: 15}}
+memory: {text_memory: caption_idtext, text_memory_dir: $CGCLIP_DATA/DanceVReID-auto/text_memory, cache_dir: $CGCLIP_DATA/DanceVReID-auto/memory_cache}
+optim: {weight_decay: 2.5e-4, weight_decay_bias: 2.5e-4, milestones: [30, 50]}
+train: {epochs: 60}
+eval: {gallery_includes_query: false}

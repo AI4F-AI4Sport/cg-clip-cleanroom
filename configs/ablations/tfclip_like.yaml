@@ -1,0 +1,7 @@
+# TF-CLIP comparator in our code: SSP = fusion variant b queried by the static image memory.
+memory: {type: refined, update: none, logits: tfclip_dot, text_memory: null, id_embedding: false}
+# TF-CLIP's TMD detaches its input tokens, so the comparator keeps the detached TFE.
+model: {cmr: {variant: b, query: image, out_init: trunc_normal}, tfe: {detach_input: true},
+       heads: {cls768_branch: true, frame_ce: true}}
+loss: {v2m_label_smooth: 0.1, triplet_distance: euclidean}
+eval: {feat: cat2048}

@@ -1,0 +1,17 @@
+# Training environment (Python 3.10+, CUDA 12.1).
+# torch/torchvision come from the CUDA 12.1 wheel index; `==2.3.1` also matches the installed `2.3.1+cu121`.
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.3.1
+torchvision==0.18.1
+# torch 2.3.1 wheels predate NumPy-2 support.
+numpy<2
+scipy
+pillow
+pyyaml
+ftfy
+regex
+tqdm
+pytest
+# >= 1.0: the typer-based `hf download` CLI where each `--include` pattern is its own flag (scripts/data/download_*.sh).
+huggingface_hub>=1.0
+kaggle

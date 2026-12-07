@@ -1,0 +1,7 @@
+run: {output_root: $CGCLIP_RUNS}
+data: {name: mars, index_path: $CGCLIP_DATA/MARS/cgclip_index.json}
+model: {sie: true, tfe: {num_queries: 50}}
+memory: {text_memory: caption_idtext, text_memory_dir: $CGCLIP_DATA/MARS/text_memory, cache_dir: $CGCLIP_DATA/MARS/memory_cache}
+optim: {weight_decay: 1.0e-4, weight_decay_bias: 1.0e-4, milestones: [30, 50, 70]}
+train: {epochs: 80}
+eval: {gallery_includes_query: true}

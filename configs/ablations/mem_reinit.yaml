@@ -1,0 +1,1 @@
+memory: {reinit_each_epoch: true}

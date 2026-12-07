@@ -1,0 +1,15 @@
+# Captioning environment (Phi-4-multimodal through vLLM), separate from the training one.
+# vLLM pins its own torch (2.7.1+cu126) but only floors transformers (>= 4.55); transformers 5.x drops
+# `all_special_tokens_extended`, which vLLM 0.10.1.1 reads on every LLM() init, so cap it below 5.
+#
+# HF fallback (only if the Phi-4 remote processor fails under vLLM's transformers >= 4.55):
+# build a separate venv with
+#   torch==2.6.0 (index https://download.pytorch.org/whl/cu124), transformers==4.48.2, peft==0.13.2,
+#   accelerate==1.3.0, pillow, scipy, soundfile, backoff
+# and run the captioner with `--backend hf`.
+vllm==0.10.1.1
+transformers>=4.55,<5
+pillow
+scipy
+soundfile
+backoff

@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cgclip"
+version = "0.1.0"
+description = "Clean-room PyTorch implementation of CG-CLIP (arXiv 2604.07740) for video person re-identification"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pillow",
+    "pyyaml",
+    "ftfy",
+    "regex",
+    "tqdm",
+    "safetensors",
+    "huggingface_hub",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["cgclip*"]
+
+[tool.setuptools.package-data]
+"cgclip.clip" = ["bpe_simple_vocab_16e6.txt.gz"]
+
+[tool.pytest.ini_options]
+addopts = "-m 'not gpu'"
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "gpu: needs CUDA and the real OpenAI CLIP weights; run with -m gpu",
+    "slow: end-to-end tests that take more than a few seconds on CPU",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

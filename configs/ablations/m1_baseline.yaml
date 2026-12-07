@@ -1,0 +1,3 @@
+memory: {type: image, text_memory: null, id_embedding: false}
+model: {tfe: {enabled: false}}
+eval: {feat: b}

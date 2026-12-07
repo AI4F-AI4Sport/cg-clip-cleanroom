@@ -1,0 +1,2 @@
+# Only meaningful on MARS/iLIDS (real cameras in train AND eval).
+model: {sie: false}

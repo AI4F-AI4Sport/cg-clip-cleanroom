@@ -1,0 +1,2 @@
+model: {heads: {cls768_branch: true}}
+eval: {feat: cat2048}
